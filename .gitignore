@@ -1,0 +1,21 @@
+# Secrets, sessions and message data - never commit
+.env
+.env.*
+!.env.example
+*.session*
+*.sqlite3*
+data/
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+# Private working notes
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+docs/RESUME.md
+memory/

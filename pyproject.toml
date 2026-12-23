@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "msgcli"
+version = "0.1.0"
+description = "Agent-friendly command line tools for WhatsApp (wa), Telegram (tg) and Gmail (mail)"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.1",
+    "telethon==1.46.0",
+    "neonize==0.12.4",
+    "filelock>=3.12",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyflakes>=3"]
+
+[project.scripts]
+tg = "msgcli.telegram.app:main"
+wa = "msgcli.whatsapp.app:main"
+mail = "msgcli.mail.app:main"
+msgcli = "msgcli.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

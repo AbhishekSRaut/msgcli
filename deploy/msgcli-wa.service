@@ -1,0 +1,28 @@
+[Unit]
+Description=msgcli WhatsApp daemon: saves every WhatsApp message
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=20
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/msgcli
+# TG_* and MSGCLI_MANAGED=1 (mode 600, never printed)
+EnvironmentFile=/opt/msgcli/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/msgcli/.venv/bin/python -m msgcli.whatsapp.daemon_main
+Restart=always
+RestartSec=10
+TimeoutStopSec=20
+# Stay small next to other services
+Nice=10
+CPUQuota=50%
+MemoryMax=600M
+# Own log: /opt/msgcli/data/whatsapp/daemon.log (rotated). Journal gets warnings only.
+LogLevelMax=warning
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,26 @@
+[Unit]
+Description=msgcli Telegram archiver: saves every Telegram message, no media files
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=20
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/msgcli
+EnvironmentFile=/opt/msgcli/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/msgcli/.venv/bin/tg archiver run
+Restart=always
+RestartSec=15
+TimeoutStopSec=20
+Nice=10
+CPUQuota=30%
+MemoryMax=400M
+# Own log: /opt/msgcli/data/telegram/archive.log (rotated). Journal gets warnings only.
+LogLevelMax=warning
+
+[Install]
+WantedBy=multi-user.target
