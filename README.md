@@ -145,3 +145,7 @@ python scripts/gen_command_docs.py   # after changing a command's options or hel
 [neonize](https://github.com/krypton-byte/neonize) and [whatsmeow](https://github.com/tulir/whatsmeow) for WhatsApp,
 [Telethon](https://github.com/LonamiWebs/Telethon) for Telegram, and
 [WinZapp](https://github.com/gabrielhhaber/WinZapp_Python), whose choice of WhatsApp engine and version this follows.
+
+## License
+
+[MIT](LICENSE)
