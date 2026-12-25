@@ -11,7 +11,9 @@ from msgcli.drive.app import cli
 
 
 class Reply:
-    def __init__(self, body: Any = None, content: bytes = b"", headers: dict | None = None):
+    def __init__(self, body: Any = None, content: bytes = b"", headers: dict | None = None,
+                 status_code: int = 200):
+        self.status_code = status_code
         self.body, self.content, self.headers = body, content, headers or {}
 
     def json(self) -> Any:

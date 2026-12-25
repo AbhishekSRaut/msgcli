@@ -19,6 +19,7 @@ src/msgcli/
   drive/                 drive: Google Drive REST API v3, one short run per command
     connection.py        browser sign-in, saved token (data/drive/token.json), one checked request function
     items.py             id/link/name -> one file; search; file -> dict
+    transfer.py          one file -> Drive in pieces, with retry and resume (state in data/drive/uploads)
     cmd_account.py  cmd_read.py  cmd_upload.py  cmd_manage.py  cmd_share.py
   whatsapp/              wa: CLI <-> localhost RPC <-> daemon <-> neonize
     app.py               root group; registers cmd_* modules

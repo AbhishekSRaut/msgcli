@@ -1,8 +1,6 @@
 """Upload commands: send local files to Drive, or replace a Drive file's content."""
 from __future__ import annotations
 
-import mimetypes
-from pathlib import Path
 from typing import Any
 
 import click
@@ -10,7 +8,8 @@ import click
 from msgcli.core.errors import CliError
 from msgcli.core.files import existing_file
 from msgcli.core.output import json_command
-from msgcli.drive import connection, items
+from msgcli.drive import items
+from msgcli.drive.transfer import send_file
 
 CONVERT = {
     ".docx": "document", ".doc": "document", ".txt": "document", ".md": "document", ".html": "document",
@@ -24,23 +23,8 @@ def register(cli: click.Group) -> None:
     cli.add_command(replace)
 
 
-def send_file(path: Path, metadata: dict[str, Any], file_id: str | None = None) -> dict[str, Any]:
-    """Upload in two steps: describe the file, then stream its bytes to the address Google returns."""
-    size = path.stat().st_size
-    mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
-    url = f"{connection.UPLOAD_API}/files" + (f"/{file_id}" if file_id else "")
-    start = connection.request(
-        "PATCH" if file_id else "POST", url, json=metadata,
-        params={"uploadType": "resumable", "supportsAllDrives": "true", "fields": items.FIELDS},
-        headers={"X-Upload-Content-Type": mime, "X-Upload-Content-Length": str(size)})
-    with path.open("rb") as handle:
-        # An empty stream would be sent "chunked", which Drive refuses, so send empty bytes instead.
-        done = connection.request("PUT", start.headers["Location"], data=handle if size else b"",
-                                  headers={"Content-Type": mime})
-    return done.json()
-
-
 @click.command(help="Upload files. Always makes new files, even if the name exists. "
+                    "If a big upload is cut off, run the same command again to continue it. "
                     "Example: drive upload report.pdf --folder Reports")
 @click.argument("paths", nargs=-1, required=True)
 @click.option("--folder", help="Destination folder (id, link or name; default: My Drive).")

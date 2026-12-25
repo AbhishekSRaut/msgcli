@@ -161,7 +161,7 @@ drive unshare report.pdf --with a@b.com
 Share a file, and above all use `--anyone` (everybody with the link), only when the owner asked for exactly that.
 Codes: `drive_not_logged_in` and `drive_login_expired` (the owner must run `drive login`), `drive_file_not_found`,
 `ambiguous_file`, `drive_no_permission`, `no_text`, `cannot_download`, `cannot_convert`, `rate_limited`,
-`network_error`.
+`network_error`, `drive_unavailable`, `file_changed`. If a big upload is cut off, run the same command again: it continues.
 
 ## 5. Things that work differently on WhatsApp
 

@@ -69,7 +69,8 @@ def test_login_with_a_wrong_client_file(tmp_path) -> None:
 @pytest.mark.parametrize("status,reason,code", [
     (404, "notFound", "drive_file_not_found"), (401, "authError", "drive_login_expired"),
     (403, "insufficientFilePermissions", "drive_no_permission"), (403, "userRateLimitExceeded", "rate_limited"),
-    (429, "rateLimitExceeded", "rate_limited"), (500, "backendError", "drive_error")])
+    (429, "rateLimitExceeded", "rate_limited"), (500, "backendError", "drive_unavailable"),
+    (400, "badRequest", "drive_error")])
 def test_api_errors_become_stable_codes(monkeypatch, status, reason, code) -> None:
     response = requests.Response()
     response.status_code = status

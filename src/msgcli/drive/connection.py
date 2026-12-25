@@ -96,6 +96,8 @@ def _error(response: Any) -> CliError:
     code = {404: "drive_file_not_found", 401: "drive_login_expired", 429: "rate_limited"}.get(response.status_code)
     if code is None and response.status_code == 403:
         code = "rate_limited" if "ateLimit" in reason else "drive_no_permission"
+    if response.status_code >= 500:
+        code = "drive_unavailable"
     return CliError(code or "drive_error", f"{message} ({response.status_code} {reason})".replace(" )", ")"))
 
 

@@ -214,8 +214,8 @@ Options:
 ```text
 Usage: drive upload [OPTIONS] PATHS...
 
-  Upload files. Always makes new files, even if the name exists. Example: drive upload report.pdf
-  --folder Reports
+  Upload files. Always makes new files, even if the name exists. If a big upload is cut off, run the
+  same command again to continue it. Example: drive upload report.pdf --folder Reports
 
 Options:
   --folder TEXT  Destination folder (id, link or name; default: My Drive).
