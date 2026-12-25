@@ -8,7 +8,7 @@ PC:  wa send me "hi"  --ssh-->  server: /opt/msgcli/.venv/bin/wa send me "hi"  -
 ```
 
 Files you send are uploaded for the call, downloads are copied back to the PC, and the temp copies are deleted.
-`mail` keeps nothing running, so it always runs where you call it.
+`mail` and `drive` keep nothing running, so they always run where you call it.
 
 ## 1. Install on the server
 

@@ -16,6 +16,10 @@ src/msgcli/
     peers.py             name/username/id/link -> entity
     serialize.py         Telethon objects -> dicts
     cmd_account.py  cmd_chats.py  cmd_messages.py  cmd_send.py  cmd_media.py  cmd_groups.py  cmd_stream.py
+  drive/                 drive: Google Drive REST API v3, one short run per command
+    connection.py        browser sign-in, saved token (data/drive/token.json), one checked request function
+    items.py             id/link/name -> one file; search; file -> dict
+    cmd_account.py  cmd_read.py  cmd_upload.py  cmd_manage.py  cmd_share.py
   whatsapp/              wa: CLI <-> localhost RPC <-> daemon <-> neonize
     app.py               root group; registers cmd_* modules
     cmd_*.py             CLI side: parse options, call rpc_client.call(method, params)
@@ -64,6 +68,7 @@ Edits and deletes from others arrive as protocol messages; they update the store
 data/telegram/session.lock          cross-process lock for tg
 data/telegram/downloads/<chat>/     tg downloads
 data/telegram/login_pending.json    phone_code_hash between the two login steps
+data/drive/token.json               Google Drive sign-in
 data/whatsapp/session.sqlite3       whatsmeow device keys (the WhatsApp login)
 data/whatsapp/messages.sqlite3      local message store
 data/whatsapp/daemon.json           pid, port, token of the running daemon

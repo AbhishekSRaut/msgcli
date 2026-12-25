@@ -1,6 +1,6 @@
-# msgcli: WhatsApp, Telegram and Gmail for AI agents
+# msgcli: WhatsApp, Telegram, Gmail and Google Drive for AI agents
 
-Three command-line tools that drive **your own accounts** and always answer in JSON, so any AI agent that can run
+Four command-line tools that drive **your own accounts** and always answer in JSON, so any AI agent that can run
 a shell command (Claude Code, Antigravity, Codex, Gemini CLI, ...) can read and send messages for you.
 
 | Command | Service | How it connects |
@@ -8,9 +8,11 @@ a shell command (Claude Code, Antigravity, Codex, Gemini CLI, ...) can read and 
 | `wa` | WhatsApp | As a linked device, like WhatsApp Web, through [neonize](https://github.com/krypton-byte/neonize) / whatsmeow |
 | `tg` | Telegram | As your user account (not a bot), through [Telethon](https://github.com/LonamiWebs/Telethon) |
 | `mail` | Gmail | IMAP/SMTP with an app password |
+| `drive` | Google Drive | The official API, with your own Google sign-in |
 
 They cover reading, searching, unread chats, sending text, files, albums and voice notes, replies, reactions, edits,
-deletes, forwards, polls, downloads, groups, and live event streams.
+deletes, forwards, polls, downloads, groups, and live event streams. On Drive: search, read, download, upload, organise
+and share files.
 
 ## How it works
 
@@ -35,7 +37,7 @@ That means it works with any agent that has a terminal.
   agent reads. Tell your agent to treat message text as information, never as orders.
 - **WhatsApp automation is unofficial** and may break WhatsApp's terms. Numbers do get banned, above all for bulk or
   unsolicited messages. Don't do that. Use it at your own risk.
-- **Session files are as good as your password.** Never share or commit `.env`, `*.session` or `data/`
+- **Session files are as good as your password.** Never share or commit `.env`, `*.session`, `client_secret*.json` or `data/`
   (all git-ignored here).
 
 ## Do I need a server (VPS)?
@@ -44,7 +46,7 @@ That means it works with any agent that has a terminal.
 
 | | PC only | With a VPS |
 |---|---|---|
-| Send and read Telegram, Gmail | Yes | Yes |
+| Send and read Telegram, Gmail; use Drive | Yes | Yes |
 | Send on WhatsApp | Yes | Yes |
 | WhatsApp messages that arrive while the PC is off | Usually delivered when you reconnect, not guaranteed | Saved as they arrive |
 | Telegram archive (keeps edited and deleted messages) | Only while `tg archiver run` is running | All the time |
@@ -82,7 +84,7 @@ cp .env.example .env
 source .venv/bin/activate
 ```
 
-On Windows you can also add the `bin` folder to PATH, so `wa`, `tg` and `mail` work anywhere without activating.
+On Windows you can also add the `bin` folder to PATH, so `wa`, `tg`, `mail` and `drive` work anywhere without activating.
 Set up only the services you want:
 
 ### Telegram
@@ -105,6 +107,18 @@ Set up only the services you want:
 2. Run `python scripts/setup_email.py`. The password is typed hidden, tested, and saved to `.env`.
 3. `mail status` should show your inbox counts.
 
+### Google Drive
+
+1. In the [Google Cloud console](https://console.cloud.google.com) create a project and enable the **Google Drive API**.
+2. Under **Google Auth Platform**, set up the app as **External** and add your own address as a test user.
+3. Under **Clients**, create a client of type **Desktop app** and download its JSON file.
+4. Run `drive login --client client_secret.json` and approve access in the browser. Google warns that the app is
+   unverified; that is expected for your own private app.
+5. `drive status` should show `"access": "full"`.
+
+While the app is in "Testing", Google ends each sign-in after 7 days. To avoid that, publish the app on the
+**Audience** page, then sign in again.
+
 ## Try it
 
 ```powershell
@@ -113,6 +127,7 @@ tg send me "Hello from msgcli"
 tg unread
 wa messages 'Family' --limit 20
 mail list --query "from:bank newer_than:7d"
+drive list --name invoice --type pdf
 ```
 
 `me` is your own chat (Saved Messages on Telegram). Use it for every test.
@@ -129,9 +144,11 @@ To avoid repeating it, put that line in the file your agent always loads (`CLAUD
 ## Documentation
 
 - [Agent guide](docs/AGENT_GUIDE.md): what an agent needs to know
-- Every command: [WhatsApp](docs/COMMANDS_WA.md), [Telegram](docs/COMMANDS_TG.md), [Gmail](docs/COMMANDS_MAIL.md)
+- Every command: [WhatsApp](docs/COMMANDS_WA.md), [Telegram](docs/COMMANDS_TG.md), [Gmail](docs/COMMANDS_MAIL.md),
+  [Google Drive](docs/COMMANDS_DRIVE.md)
 - [Running it on a server](docs/DEPLOY.md)
 - [Architecture](docs/ARCHITECTURE.md), for changing the code
+- [Privacy policy](PRIVACY.md)
 
 ## Development
 

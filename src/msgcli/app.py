@@ -8,6 +8,7 @@ from msgcli.core.remote import forward_if_remote
 from msgcli.telegram.app import cli as tg_cli
 from msgcli.whatsapp.app import cli as wa_cli
 from msgcli.mail.app import cli as mail_cli
+from msgcli.drive.app import cli as drive_cli
 
 
 @click.group(help="Agent-friendly WhatsApp (wa) and Telegram (tg) command line. Every command prints JSON.")
@@ -18,6 +19,7 @@ def cli() -> None:
 cli.add_command(tg_cli, "tg")
 cli.add_command(wa_cli, "wa")
 cli.add_command(mail_cli, "mail")
+cli.add_command(drive_cli, "drive")
 
 
 def main() -> None:

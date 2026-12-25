@@ -5,6 +5,8 @@
 *.session*
 *.sqlite3*
 data/
+client_secret*.json
+token*.json
 # Python
 .venv/
 __pycache__/

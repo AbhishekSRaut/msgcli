@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "msgcli"
 version = "0.1.0"
-description = "Agent-friendly command line tools for WhatsApp (wa), Telegram (tg) and Gmail (mail)"
+description = "Agent-friendly command line tools for WhatsApp (wa), Telegram (tg), Gmail (mail) and Google Drive (drive)"
 requires-python = ">=3.11"
 dependencies = [
     "click>=8.1",
@@ -13,6 +13,8 @@ dependencies = [
     "neonize==0.12.4",
     "filelock>=3.12",
     "python-dotenv>=1.0",
+    "google-auth-oauthlib>=1.2",
+    "requests>=2.32",
 ]
 
 [project.optional-dependencies]
@@ -22,6 +24,7 @@ dev = ["pytest>=8", "pyflakes>=3"]
 tg = "msgcli.telegram.app:main"
 wa = "msgcli.whatsapp.app:main"
 mail = "msgcli.mail.app:main"
+drive = "msgcli.drive.app:main"
 msgcli = "msgcli.app:main"
 
 [tool.setuptools.packages.find]

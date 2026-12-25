@@ -19,6 +19,7 @@ CHECKS = [
     ("tg --help", [PY, "-c", "from msgcli.telegram.app import cli; cli(['--help'])"]),
     ("wa --help", [PY, "-c", "from msgcli.whatsapp.app import cli; cli(['--help'])"]),
     ("mail --help", [PY, "-c", "from msgcli.mail.app import cli; cli(['--help'])"]),
+    ("drive --help", [PY, "-c", "from msgcli.drive.app import cli; cli(['--help'])"]),
 ]
 
 
