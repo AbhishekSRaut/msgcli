@@ -109,6 +109,8 @@ Set up only the services you want:
 
 ### Google Drive
 
+Everyone makes their own Google app. It is free, you do it once, and this repo contains no shared one.
+
 1. In the [Google Cloud console](https://console.cloud.google.com) create a project and enable the **Google Drive API**.
 2. Under **Google Auth Platform**, set up the app as **External** and add your own address as a test user.
 3. Under **Clients**, create a client of type **Desktop app** and download its JSON file.
@@ -116,8 +118,19 @@ Set up only the services you want:
    unverified; that is expected for your own private app.
 5. `drive status` should show `"access": "full"`.
 
-While the app is in "Testing", Google ends each sign-in after 7 days. To avoid that, publish the app on the
-**Audience** page, then sign in again.
+While the app is in "Testing", Google ends each sign-in after 7 days. You can leave it like that and run the login
+command again each week, or remove the limit by publishing the app:
+
+1. Fork this repo on GitHub, so you have public pages of your own to link to.
+2. On the **Branding** page of Google Auth Platform, fill in these fields and save. Leave the logo empty: adding one
+   means Google has to review the app.
+   - App name: any name you like
+   - User support email and developer contact: your own address
+   - Application home page: `https://github.com/<your-name>/msgcli`
+   - Privacy policy link: `https://github.com/<your-name>/msgcli/blob/main/PRIVACY.md`
+   - Authorized domains: `github.com`
+3. On the **Audience** page press **Publish app** and confirm. You don't need Google's verification for your own use.
+4. Run `drive login` again. A sign-in made during "Testing" keeps its 7-day limit.
 
 ## Try it
 
