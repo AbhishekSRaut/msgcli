@@ -13,7 +13,8 @@ sign-ins are never sent to the developer.
 ## What msgcli accesses
 
 Only the accounts you connect, and only to carry out the commands that you or your agent run. For Google Drive this
-means listing, reading, downloading, uploading, changing, moving to the trash and sharing files. The one thing that
+means listing, reading, downloading, uploading, changing, moving to the trash and sharing files. `drive ocr` uploads
+page pictures to your own Drive as temporary files, reads their text and deletes them again. The one thing that
 runs in the background is saving WhatsApp messages (and Telegram messages, if you start the archive) on your machine.
 
 ## Where data is kept

@@ -12,7 +12,7 @@ a shell command (Claude Code, Antigravity, Codex, Gemini CLI, ...) can read and 
 
 They cover reading, searching, unread chats, sending text, files, albums and voice notes, replies, reactions, edits,
 deletes, forwards, polls, downloads, groups, and live event streams. On Drive: search, read, download, upload, organise
-and share files.
+and share files, and turn scans and photos into text (OCR).
 
 ## How it works
 
@@ -141,9 +141,28 @@ tg unread
 wa messages 'Family' --limit 20
 mail list --query "from:bank newer_than:7d"
 drive list --name invoice --type pdf
+drive ocr scan.pdf --pages 1-5
 ```
 
 `me` is your own chat (Saved Messages on Telegram). Use it for every test.
+
+## Text from scans and photos (OCR)
+
+`drive ocr` reads local PDFs and pictures with Google's OCR, using the same Google sign-in. It handles Hindi, Marathi,
+English and many other languages.
+
+```powershell
+drive ocr scan.pdf                         # the text comes back in the JSON
+drive ocr book.pdf --out .\text            # long documents: saves .\text\book.txt and returns its path
+drive ocr C:\scans --out .\text            # every PDF and picture in a folder
+drive ocr magazine.pdf --columns 4         # when lines of neighbouring columns come out mixed
+```
+
+- **Broken PDFs are handled.** Many Hindi and Marathi PDFs look right but copy as nonsense: scrambled letters, old fonts
+  such as Kruti Dev, or only a "Scanned by CamScanner" stamp. A PDF's own text is used only where it is healthy English;
+  every other page gets real OCR.
+- Pages are uploaded to your own Drive as temporary files and deleted right after. `--mode text` sends nothing.
+- OCR makes mistakes, above all on poor scans. Check names and numbers that matter.
 
 ## Use it with an AI agent
 

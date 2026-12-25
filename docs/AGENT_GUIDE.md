@@ -155,13 +155,18 @@ drive delete 'Old draft.docx'                 # to the trash (30 days), never pe
 drive access report.pdf                       # who can open it
 drive share report.pdf --with a@b.com         # reader by default; no email unless --notify
 drive unshare report.pdf --with a@b.com
+drive ocr scan.pdf --pages 1-5                # text of LOCAL scans and photos (PDF, JPG, PNG, ...), Hindi/Marathi too
+drive ocr book.pdf --out C:\temp\text          # long documents: saves a .txt and returns its path
+drive ocr magazine.pdf --columns 4            # when lines of neighbouring columns come out mixed
 ```
 
 `FILE` is an id, a Drive link, or an exact name. Two files with one name give `ambiguous_file` with the ids.
 Share a file, and above all use `--anyone` (everybody with the link), only when the owner asked for exactly that.
+`drive ocr` takes a file on this computer, not a Drive file (download that first), and leaves nothing in Drive. Each page
+says where its text came from: `pdf_text`, `ocr` or `failed`. OCR can misread, so check names and numbers that matter.
 Codes: `drive_not_logged_in` and `drive_login_expired` (the owner must run `drive login`), `drive_file_not_found`,
 `ambiguous_file`, `drive_no_permission`, `no_text`, `cannot_download`, `cannot_convert`, `rate_limited`,
-`network_error`, `drive_unavailable`, `file_changed`. If a big upload is cut off, run the same command again: it continues.
+`network_error`, `drive_unavailable`, `file_changed`, `bad_pdf`, `bad_pages`, `cannot_read`, `ocr_failed`. If a big upload is cut off, run the same command again: it continues.
 
 ## 5. Things that work differently on WhatsApp
 

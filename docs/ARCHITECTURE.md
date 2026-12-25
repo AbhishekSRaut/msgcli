@@ -20,7 +20,10 @@ src/msgcli/
     connection.py        browser sign-in, saved token (data/drive/token.json), one checked request function
     items.py             id/link/name -> one file; search; file -> dict
     transfer.py          one file -> Drive in pieces, with retry and resume (state in data/drive/uploads)
-    cmd_account.py  cmd_read.py  cmd_upload.py  cmd_manage.py  cmd_share.py
+    ocr.py               picture -> temporary Google Doc -> text -> Doc deleted
+    pdf_text.py          PDF pages; decides whether a page's hidden text layer can be trusted or needs OCR
+    columns.py           cuts a page picture into its columns
+    cmd_account.py  cmd_read.py  cmd_upload.py  cmd_manage.py  cmd_share.py  cmd_ocr.py
   whatsapp/              wa: CLI <-> localhost RPC <-> daemon <-> neonize
     app.py               root group; registers cmd_* modules
     cmd_*.py             CLI side: parse options, call rpc_client.call(method, params)

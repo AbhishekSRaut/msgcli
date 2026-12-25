@@ -121,6 +121,30 @@ Options:
   --help     Show this message and exit.
 ```
 
+## `drive ocr`
+
+```text
+Usage: drive ocr [OPTIONS] PATHS...
+
+  Read the text in local PDFs and pictures (scans, photos), in Hindi, Marathi, English and more. A
+  folder means every PDF and picture directly in it. Pages go to the owner's Google Drive as
+  temporary files and are deleted at once. Example: drive ocr scan.pdf --pages 1-5 --out ./text
+
+Options:
+  --pages TEXT             PDF pages, for example 1-5,8,10- (default: all).
+  --mode [auto|ocr|text]   auto: use a PDF's own text only where it is healthy English, else OCR.
+                           ocr: always OCR. text: only the PDF's own text, sends nothing to Google.
+                           [default: auto]
+  --lang TEXT              Language hint such as hi, mr or en. Normally not needed.
+  --columns INTEGER RANGE  Newspaper or magazine columns across the picture (two facing pages of 2
+                           columns = 4). Use it when lines of neighbouring columns come out mixed.
+                           [default: 1; 1<=x<=8]
+  --dpi INTEGER RANGE      Sharpness of PDF pages.  [default: 300; 72<=x<=600]
+  --out TEXT               Save each result as a .txt file in this folder and leave the text out of
+                           the JSON (best for long documents).
+  --help                   Show this message and exit.
+```
+
 ## `drive rename`
 
 ```text
