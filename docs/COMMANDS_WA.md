@@ -530,6 +530,70 @@ Options:
   --help      Show this message and exit.
 ```
 
+## `wa story`
+
+```text
+Usage: wa story [OPTIONS] COMMAND [ARGS]...
+
+  WhatsApp stories (the Status tab): a photo, video or text your contacts see for 24 hours. For the
+  'about' line on your profile use: wa about
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  audience  Who will see a story: the phone's status privacy setting and the number of people.
+  delete    Delete your own stories for everyone.
+  list      Your own stories from the last 24 hours that were posted with wa or seen by it.
+  post      Post a story.
+```
+
+## `wa story audience`
+
+```text
+Usage: wa story audience [OPTIONS]
+
+  Who will see a story: the phone's status privacy setting and the number of people.
+
+Options:
+  --help  Show this message and exit.
+```
+
+## `wa story delete`
+
+```text
+Usage: wa story delete [OPTIONS] STORY_IDS...
+
+  Delete your own stories for everyone. Example: wa story delete 3EB0C431D5A3B2F
+
+Options:
+  --help  Show this message and exit.
+```
+
+## `wa story list`
+
+```text
+Usage: wa story list [OPTIONS]
+
+  Your own stories from the last 24 hours that were posted with wa or seen by it.
+
+Options:
+  --help  Show this message and exit.
+```
+
+## `wa story post`
+
+```text
+Usage: wa story post [OPTIONS] [TEXT]
+
+  Post a story. Real people see it: check 'wa story audience' first. With --file, TEXT is the
+  caption. TEXT '-' reads stdin. Example: wa story post 'Good morning' --file photo.jpg
+
+Options:
+  --file TEXT  Photo or video.
+  --help       Show this message and exit.
+```
+
 ## `wa typing`
 
 ```text

@@ -5,7 +5,7 @@ import click
 
 from msgcli.core.remote import forward_if_remote
 
-from msgcli.whatsapp import cmd_account, cmd_groups, cmd_listen, cmd_media, cmd_read, cmd_send
+from msgcli.whatsapp import cmd_account, cmd_groups, cmd_listen, cmd_media, cmd_read, cmd_send, cmd_story
 
 
 @click.group(help="WhatsApp from the command line (linked device via neonize/whatsmeow). Every command prints "
@@ -14,7 +14,7 @@ def cli() -> None:
     pass
 
 
-for module in (cmd_account, cmd_read, cmd_send, cmd_media, cmd_groups, cmd_listen):
+for module in (cmd_account, cmd_read, cmd_send, cmd_media, cmd_groups, cmd_listen, cmd_story):
     module.register(cli)
 
 

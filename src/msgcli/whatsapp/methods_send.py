@@ -13,7 +13,7 @@ from msgcli.whatsapp import jids, link_card, protos, targets
 from msgcli.whatsapp.daemon import Daemon
 
 
-def _sent(d: Daemon, chat: str, resp: Any) -> dict[str, Any]:
+def record_sent(d: Daemon, chat: str, resp: Any) -> dict[str, Any]:
     """Store our own sent message too, so it shows up in `wa messages`."""
     from neonize.proto.Neonize_pb2 import Message as MessageEv
     from neonize.proto.Neonize_pb2 import MessageInfo, MessageSource
@@ -39,7 +39,7 @@ def send_text(d: Daemon, chat: str, text: str, reply_to: str | None = None, link
         resp = d.client.reply_message(body, quoted, to=to)
     else:
         resp = d.client.send_message(to, body)
-    return _sent(d, jids.to_str(to) or "", resp)
+    return record_sent(d, jids.to_str(to) or "", resp)
 
 
 def send_file(d: Daemon, chat: str, path: str, caption: str | None = None, reply_to: str | None = None,
@@ -67,7 +67,7 @@ def send_file(d: Daemon, chat: str, path: str, caption: str | None = None, reply
                                quoted=quoted)
     else:
         raise CliError("bad_kind", f"Unknown media kind '{kind}'.")
-    return _sent(d, jids.to_str(to) or "", resp)
+    return record_sent(d, jids.to_str(to) or "", resp)
 
 
 def react(d: Daemon, chat: str, id: str, emoji: str = "") -> dict[str, Any]:  # noqa: A002
@@ -108,7 +108,7 @@ def forward(d: Daemon, chat: str, id: str, to: str) -> dict[str, Any]:  # noqa: 
     msg = Message()
     msg.CopyFrom(ev.Message)
     resp = d.client.send_message(dest, msg)
-    return _sent(d, jids.to_str(dest) or "", resp)
+    return record_sent(d, jids.to_str(dest) or "", resp)
 
 
 def location(d: Daemon, chat: str, lat: float, lon: float, name: str = "", address: str = "") -> dict[str, Any]:
@@ -116,13 +116,13 @@ def location(d: Daemon, chat: str, lat: float, lon: float, name: str = "", addre
     to = targets.chat(d, chat)
     msg = Message(locationMessage=LocationMessage(degreesLatitude=float(lat), degreesLongitude=float(lon),
                                                   name=name, address=address))
-    return _sent(d, jids.to_str(to) or "", d.client.send_message(to, msg))
+    return record_sent(d, jids.to_str(to) or "", d.client.send_message(to, msg))
 
 
 def contact_card(d: Daemon, chat: str, name: str, phone: str) -> dict[str, Any]:
     targets.require_connected(d)
     to = targets.chat(d, chat)
-    return _sent(d, jids.to_str(to) or "", d.client.send_contact(to, name, phone.lstrip("+")))
+    return record_sent(d, jids.to_str(to) or "", d.client.send_contact(to, name, phone.lstrip("+")))
 
 
 def poll(d: Daemon, chat: str, question: str, options: list[str], multiple: bool = False) -> dict[str, Any]:
@@ -132,7 +132,7 @@ def poll(d: Daemon, chat: str, question: str, options: list[str], multiple: bool
     to = targets.chat(d, chat)
     msg = d.client.build_poll_vote_creation(question, options,
                                             VoteType.MULTIPLE if multiple else VoteType.SINGLE)
-    return _sent(d, jids.to_str(to) or "", d.client.send_message(to, msg))
+    return record_sent(d, jids.to_str(to) or "", d.client.send_message(to, msg))
 
 
 def set_status(d: Daemon, text: str) -> dict[str, Any]:

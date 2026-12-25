@@ -13,7 +13,7 @@ from typing import Any, Callable
 
 from msgcli.core.errors import CliError
 from msgcli.core.output import to_json
-from msgcli.whatsapp import methods_chats, methods_groups, methods_media, methods_send
+from msgcli.whatsapp import methods_chats, methods_groups, methods_media, methods_send, methods_story
 from msgcli.whatsapp.daemon import Daemon
 
 Method = Callable[..., Any]
@@ -21,7 +21,7 @@ Method = Callable[..., Any]
 
 def all_methods() -> dict[str, Method]:
     methods: dict[str, Method] = {}
-    for module in (methods_chats, methods_send, methods_media, methods_groups):
+    for module in (methods_chats, methods_send, methods_media, methods_groups, methods_story):
         methods.update(module.METHODS)
     return methods
 

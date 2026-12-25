@@ -51,6 +51,8 @@ Common error codes:
 | `session_busy` | Another `tg` command held the session for 2 minutes. Retry. |
 | `daemon_not_running` | The WhatsApp daemon is not running. Run `wa daemon start`; if a server runs it, tell the owner. |
 | `remote_unreachable` | SSH to the server failed. Retry once, then tell the owner. |
+| `unknown_method` | The running WhatsApp daemon is older than the commands (after an update). Run `wa daemon restart` once. |
+| `no_audience`, `privacy_unknown` | `wa story`: the phone's status privacy setting shares with nobody, or could not be read. Tell the owner. |
 | `managed_by_systemd` | A server service owns the WhatsApp daemon; only the owner stops, starts or re-links it. |
 
 ## 3. How to name a chat
@@ -105,6 +107,12 @@ wa react 919876543210 3EB0C431D5A3B2F "👍"
 tg edit @alice 4530 "fixed typo"
 tg delete @alice 4530
 wa forward 919876543210 3EB0C431D5A3B2F --to 'Family'
+
+# Stories (WhatsApp Status tab; real contacts see them, so post only what the owner asked for)
+wa story audience                                 # who will see it, and how many people
+wa story post 'Good morning' --file photo.jpg     # photo or video with caption; text alone works too
+wa story list                                     # your own, last 24 hours
+wa story delete 3EB0C431D5A3B2F
 
 # Wait for a reply (stream; stop after 5 minutes)
 wa listen --chat 919876543210 --only message --incoming-only --timeout 300
@@ -207,6 +215,9 @@ Codes: `drive_not_logged_in` and `drive_login_expired` (the owner must run `driv
   reply in that chat.
 - Never mass-message, never message strangers, never spam. WhatsApp bans numbers for it.
 - When you test something, send to `me`, never to a contact.
+- **A story (`wa story post`) goes to all the contacts the owner's status privacy allows.** Post one only when the owner
+  asks for it, with the photo and words they agreed to, and tell them the number from `wa story audience`. Never post
+  one as a test: people may see it before you delete it. `wa about` is different: it is the line on the profile.
 - **Download media only when the owner asks for it.** Downloads land in
   `data\whatsapp\downloads\` / `data\telegram\downloads\` unless you pass `--out`. The JSON result has the
   exact `path`. Never use `listen --download` unless asked.
